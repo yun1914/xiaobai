@@ -1,0 +1,2 @@
+Command: ninja all
+C:\Users\ShuYun\AppData\Local\Temp\kconfgen_tmp0ehdvjcj:16: warning: ignoring malformed line 'ESP_TASK_WDT_TIMEOUT_S=10'

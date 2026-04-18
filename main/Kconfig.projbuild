@@ -1,0 +1,43 @@
+menu "Xiaozhi Assistant"
+
+config OTA_VERSION_URL
+    string "OTA Version URL"
+    default "http://172.28.142.66:8003/xiaozhi/ota/"
+    help
+        The application will access this URL to check for updates.
+
+choice CONNECTION_TYPE
+    prompt "Connection Type"
+    default CONNECTION_TYPE_WEBSOCKET
+    help
+        网络数据传输协议
+    config CONNECTION_TYPE_MQTT_UDP
+        bool "MQTT + UDP"
+    config CONNECTION_TYPE_WEBSOCKET
+        bool "Websocket"
+endchoice
+
+config WEBSOCKET_URL
+    depends on CONNECTION_TYPE_WEBSOCKET
+    string "Websocket URL"
+    default "ws://192.168.137.1:8000/"
+    help
+        Communication with the server through websocket after wake up.
+
+config WEBSOCKET_ACCESS_TOKEN
+    depends on CONNECTION_TYPE_WEBSOCKET
+    string "Websocket Access Token"
+    default "test-token"
+    help
+        Access token for websocket communication.
+
+choice BOARD_TYPE
+    prompt "Board Type"
+    default BOARD_TYPE_BREAD_COMPACT_WIFI
+    help
+        Board type. 
+    config BOARD_TYPE_BREAD_COMPACT_WIFI
+        bool "小白专属语音终端 (ESP32-S3)"
+endchoice
+
+endmenu

@@ -1,0 +1,2 @@
+Command: cmake -G Ninja -DPYTHON_DEPS_CHECKED=1 -DPYTHON=F:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe -DESP_PLATFORM=1 -DIDF_TARGET=esp32s3 -DCCACHE_ENABLE=1 F:\xiaobai
+C:\Users\ShuYun\AppData\Local\Temp\kconfgen_tmphebw33mw:16: warning: ignoring malformed line 'ESP_TASK_WDT_TIMEOUT_S=10'
